@@ -1,0 +1,212 @@
+/* ===============================
+   GLOBAL RESET & THEME
+================================ */
+:root {
+  --primary: #1b4b7c;
+  --primary-dark: #14385e;
+  --accent: #ff9800;
+  --panel-bg: rgba(255, 255, 255, 0.92);
+  --panel-border: rgba(255, 255, 255, 0.25);
+  --shadow-soft: 0 10px 25px rgba(0,0,0,.15);
+  --shadow-strong: 0 18px 45px rgba(0,0,0,.35);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+html, body {
+  height: 100%;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #0f2f4d;
+}
+
+/* ===============================
+   BACKGROUND
+================================ */
+.bodyBack {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, #3c79b8, #0f2f4d 70%),
+    url("../img/back.jpg") center/cover no-repeat;
+  filter: brightness(.9) contrast(1.05);
+  z-index: -10;
+}
+
+/* ===============================
+   PLAYER PANELS
+================================ */
+.card-panel {
+  background: var(--panel-bg);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow-soft);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card-panel:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* Top / Bottom borders */
+.top-box .card-panel,
+.left-box .card-panel,
+.right-box .card-panel,
+.bottom-box .card-panel {
+  border-width: 0 0 4px 0;
+  border-style: solid;
+  border-color: var(--primary);
+}
+
+/* ===============================
+   PLAYER AVATAR
+================================ */
+.icon-player {
+  position: relative;
+}
+
+.icon-player img {
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  transition: transform .2s ease;
+}
+
+.icon-player img:hover {
+  transform: scale(1.05);
+}
+
+.icon-player i {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 14px;
+  padding: 3px;
+}
+
+/* ===============================
+   SCORE / LABEL TEXT
+================================ */
+h5, h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.isb {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.trumpshow {
+  color: #d32f2f;
+  font-weight: 700;
+}
+
+/* ===============================
+   MAIN TABLE
+================================ */
+#maintable {
+  position: relative;
+}
+
+.centerplay img {
+  border-radius: var(--radius-sm);
+  box-shadow: 0 10px 25px rgba(0,0,0,.4);
+  transition: transform .25s ease;
+}
+
+.centerplay img:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+.btn {
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn.orange {
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+}
+
+.btn.white {
+  background: #fff;
+  color: #1b4b7c;
+}
+
+/* ===============================
+   MODALS
+================================ */
+.modal {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-strong);
+}
+
+.modal-content h3,
+.modal-content h4 {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+/* ===============================
+   CHAT & FLOATING ICONS
+================================ */
+.fixed-chat a,
+#leaderopen a {
+  box-shadow: var(--shadow-strong);
+}
+
+/* ===============================
+   LOADING SCREEN
+================================ */
+#pload {
+  backdrop-filter: blur(6px);
+}
+
+.l-p {
+  background: linear-gradient(135deg, #ffffff, #dfe9ff);
+  box-shadow: var(--shadow-strong);
+}
+
+/* ===============================
+   SCROLLBAR
+================================ */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#90caf9, #1b4b7c);
+  border-radius: 8px;
+}
+
+/* ===============================
+   RESPONSIVE POLISH
+================================ */
+@media (max-width: 768px) {
+  .card-panel {
+    border-radius: 12px;
+  }
+
+  h5 {
+    font-size: 1.1rem;
+  }
+
+  h6 {
+    font-size: .9rem;
+  }
+}
